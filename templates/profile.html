@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ student[1] }} - Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body class="bg-light">
+    <div class="container my-5">
+        <div class="card shadow border-0 mx-auto" style="max-width: 550px;">
+            <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Student Profile Card</h5>
+                <a href="/students" class="btn btn-light btn-sm fw-semibold">← लिस्ट पर जाएं</a>
+            </div>
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <h4 class="fw-bold mt-2 mb-0">{{ student[1] }}</h4>
+                    <span class="badge bg-primary mt-1">{{ student[2] }}</span>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between"><strong>Roll Number:</strong> <span>{{ student[0] }}</span></li>
+                    <li class="list-group-item d-flex justify-content-between"><strong>Mobile Number:</strong> <span>{{ student[3] or 'उपलब्ध नहीं' }}</span></li>
+                    <li class="list-group-item d-flex justify-content-between"><strong>Email ID:</strong> <span>{{ student[4] or 'उपलब्ध नहीं' }}</span></li>
+                    <li class="list-group-item d-flex justify-content-between"><strong>Marks / Result:</strong> <span class="fw-bold text-success">{{ student[5] or 'उपलब्ध नहीं' }}</span></li>
+                    <li class="list-group-item d-flex justify-content-between"><strong>Last Updated By:</strong> <span class="badge bg-secondary">{{ student[6] or 'Admin' }}</span></li>
+                </ul>
+                {% if session.get('logged_in') %}
+                <div class="d-flex gap-2 mt-4">
+                    <a href="/edit/{{ student[0] }}" class="btn btn-warning w-100 fw-semibold">Edit Profile</a>
+                    {% if session.get('role') == 'admin' %}
+                        <a href="/delete/{{ student[0] }}" class="btn btn-danger w-100 fw-semibold" onclick="return confirm('हटाएं?');">Delete</a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

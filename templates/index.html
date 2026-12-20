@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">Student Portal</a>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                {% if session.get('logged_in') %}
+                    <span class="text-white me-2 small">स्वागत है, {{ session.get('username') }}</span>
+                    <a href="/students" class="btn btn-light btn-sm fw-semibold">All Students</a>
+                    {% if session.get('role') == 'admin' %}
+                        <a href="/users" class="btn btn-warning btn-sm fw-semibold">Manage Users</a>
+                    {% endif %}
+                    <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+                {% else %}
+                    <a href="/login" class="btn btn-light btn-sm fw-semibold">Login</a>
+                    <a href="/register" class="btn btn-warning btn-sm fw-semibold">Signup</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        {% if session.get('logged_in') %}
+            <div class="card shadow-sm border-0 mx-auto" style="max-width: 750px;">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-primary fw-bold">नया Student जोड़ें</h5>
+                    <a href="/students" class="btn btn-outline-primary btn-sm">सभी Students देखें →</a>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="/add" class="row g-3">
+                        <div class="col-md-4"><label class="form-label small fw-semibold">Roll Number *</label><input type="text" name="roll_no" class="form-control" required></div>
+                        <div class="col-md-8"><label class="form-label small fw-semibold">Student Name *</label><input type="text" name="name" class="form-control" required></div>
+                        <div class="col-md-6"><label class="form-label small fw-semibold">Course *</label><input type="text" name="course" class="form-control" required></div>
+                        <div class="col-md-6"><label class="form-label small fw-semibold">Mobile Number</label><input type="text" name="phone" class="form-control"></div>
+                        <div class="col-md-6"><label class="form-label small fw-semibold">Email ID</label><input type="email" name="email" class="form-control"></div>
+                        <div class="col-md-6"><label class="form-label small fw-semibold">Marks / Percentage</label><input type="text" name="marks" class="form-control"></div>
+                        <div class="col-12 mt-4"><button type="submit" class="btn btn-success w-100 fw-bold py-2">Save Student Record</button></div>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            <div class="card shadow-sm border-0 text-center p-5 mx-auto" style="max-width: 650px;">
+                <h2 class="fw-bold mb-3">Student Management System</h2>
+                <p class="text-muted mb-4">स्टूडेंट्स के रिकॉर्ड देखने, जोड़ने और एडिट करने के लिए कृपया अपने अकाउंट से लॉगिन करें या नया अकाउंट बनाएं।</p>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="/login" class="btn btn-primary btn-lg px-4">Login</a>
+                    <a href="/register" class="btn btn-outline-primary btn-lg px-4">Create Account</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

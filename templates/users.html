@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/"><i class="bi bi-shield-lock-fill me-2"></i>Admin User Control</a>
+            <a href="/" class="btn btn-outline-light btn-sm">← डैशबोर्ड पर जाएं</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="card shadow-sm border-0 mx-auto" style="max-width: 650px;">
+            <div class="card-header bg-white py-3"><h5 class="mb-0 fw-bold text-primary">रजिस्टर्ड Users की लिस्ट</h5></div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light"><tr><th>User ID</th><th>Username</th><th class="text-end">Action</th></tr></thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td class="fw-bold">{{ u[0] }}</td>
+                            <td><i class="bi bi-person me-2 text-secondary"></i>{{ u[1] }}</td>
+                            <td class="text-end"><a href="/delete_user/{{ u[0] }}" class="btn btn-danger btn-sm" onclick="return confirm('हटाएं?');">Delete</a></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="3" class="text-center py-4 text-muted">कोई यूज़र नहीं मिला।</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

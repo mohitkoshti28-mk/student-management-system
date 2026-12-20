@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signup - Student Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body class="bg-light d-flex align-items-center min-vh-100">
+    <div class="container">
+        <div class="card shadow border-0 mx-auto" style="max-width: 420px;">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-plus-fill text-success display-4"></i>
+                    <h4 class="fw-bold mt-2">नया अकाउंट बनाएं</h4>
+                </div>
+                {% if error %}
+                    <div class="alert alert-danger py-2 small text-center">{{ error }}</div>
+                {% endif %}
+                <form method="POST" action="/register">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">नया Username चुनें</label>
+                        <input type="text" name="username" class="form-control" placeholder="जैसे: rohit123" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-semibold">नया Password बनाएं</label>
+                        <input type="password" name="password" class="form-control" placeholder="मज़बूत पासवर्ड डालें" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-bold py-2">Create Account</button>
+                </form>
+                <hr class="my-4">
+                <p class="text-center small mb-2">पहले से अकाउंट है? <a href="/login" class="fw-semibold text-decoration-none">यहाँ Login करें</a></p>
+
+cat << 'EOF' > /home/Mohit28/mysite/templates/students.html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Students - Student Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary shadow-sm mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/"><i class="bi bi-mortarboard-fill me-2"></i>Student Portal</a>
+            <a href="/" class="btn btn-outline-light btn-sm"><i class="bi bi-house-door me-1"></i>डैशबोर्ड</a>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <h5 class="mb-0 fw-bold text-primary"><i class="bi bi-people-fill me-2"></i>सभी Students की लिस्ट</h5>
+                <form method="GET" action="/students" class="d-flex gap-2">
+                    <input type="text" name="search" class="form-control form-control-sm" placeholder="Roll No या नाम खोजें..." value="{{ search_query }}">
+                    <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-search"></i></button>
+                    {% if search_query %}<a href="/students" class="btn btn-secondary btn-sm">Reset</a>{% endif %}
+                </form>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Course</th>
+                            <th>Marks</th>
+                            {% if session.get('role') == 'admin' %}<th class="text-end">Actions</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in students %}
+                        <tr>
+                            <td class="fw-bold">{{ s[0] }}</td>
+                            <td><a href="/student/{{ s[0] }}" class="text-decoration-none fw-semibold text-primary"><i class="bi bi-person-circle me-1"></i>{{ s[1] }}</a></td>
+                            <td><span class="badge bg-info text-dark">{{ s[2] }}</span></td>
+                            <td>{{ s[5] or '-' }}</td>
+                            {% if session.get('role') == 'admin' %}
+                            <td class="text-end">
+                                <a href="/edit/{{ s[0] }}" class="btn btn-warning btn-sm"><i class="bi bi-pencil-square"></i> Edit</a>
+                                <a href="/delete/{{ s[0] }}" class="btn btn-danger btn-sm" onclick="return confirm('हटाएं?');"><i class="bi bi-trash"></i></a>
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="5" class="text-center py-4 text-muted">कोई रिकॉर्ड नहीं मिला।</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
